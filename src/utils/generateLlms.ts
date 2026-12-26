@@ -80,6 +80,7 @@ function formatRouteTitle(cleanRoute: string): string {
   const routeTitleMap: Record<string, string> = {
     experience: 'Curated Engineering Experience',
     'case-studies': 'Architectural Case Studies',
+    projects: 'My Projects & Shipped Software',
     articles: 'Articles & Architectural Blueprints',
     courses: 'Software Engineering Courses & Mentorship',
     contact: 'Contact / Advisory Portal',

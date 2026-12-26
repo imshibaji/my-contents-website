@@ -1,0 +1,308 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const WHATSAPP_URL = 'https://wa.me/918981009499?text=Hi%20Shibaji%2C%20I%20saw%20your%20software%20projects%20and%20would%20like%20to%20know%20more.';
+
+interface Project {
+  id: string;
+  name: string;
+  tagline: string;
+  category: string;
+  status: string;
+  version?: string;
+  platforms: string[];
+  idea: string;
+  howItWorks: string;
+  features: string[];
+  stack: string[];
+  links: { label: string; url: string; primary?: boolean }[];
+}
+
+const projects: Project[] = [
+  {
+    id: 'jyotish-pro',
+    name: 'Jyotish Pro (Astro Pro)',
+    tagline: 'Cross-platform Vedic, KP Astrology & Numerology software suite with offline astronomical calculation engine.',
+    category: 'Desktop / Mobile / Offline Web',
+    status: 'Active Release',
+    version: 'v1.1.79 / Lite HTML',
+    platforms: ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Offline Web'],
+    idea: 'Most astrology tools lock core calculations behind slow servers, noisy ads, or fragmented apps. Jyotish Pro was built to deliver accurate, multilingual (English, Bengali, Hindi) Vedic and KP charts with fast local execution and zero dependency on unstable cloud backends.',
+    howItWorks: 'The Electron + React edition pairs a native Swiss Ephemeris (`sweph`) backend with an Express API and Capacitor mobile support. A standalone Flutter edition (`astro_pro_flutter`) embeds a 100% offline Dart engine, while `jyotish-lite.html` packages a pure-JS Jean Meeus astronomy engine into a single ~126 KB offline file.',
+    features: [
+      'Parashari Vedic charts, 18 Vargas, Ashtakavarga, Vimshottari Dasha, Panchanga & Yogas',
+      'KP System (Significators, Promise, 1–249 Horary, live Ruling Planets) & 36-guna Matchmaking',
+      '1-click Gochar / Transit Explorer with 1m / 3m / 6m / 1y forecasts & Lo Shu Numerology Grid',
+      'Full EN / BN / HI localization with light/dark themes and local JSON profile backup',
+    ],
+    stack: ['Electron', 'React', 'Vite', 'Express v5', 'Flutter', 'Dart', 'Swiss Ephemeris', 'Tailwind CSS v4'],
+    links: [
+      { label: 'Request Demo / Access', url: '/contact', primary: true },
+      { label: 'WhatsApp Inquiry', url: WHATSAPP_URL },
+    ],
+  },
+  {
+    id: 'homeocare-pro',
+    name: 'HomeoCare Pro & Guide v9',
+    tagline: 'Bilingual (Bengali + English) homeopathic repertory, medicine reference, and clinical lookup ecosystem.',
+    category: 'Healthcare Reference SaaS',
+    status: 'Active Release',
+    version: 'v1.0.28+28 (DB v9)',
+    platforms: ['Web (GitHub Pages)', 'Android APK', 'Windows', 'Linux', 'macOS', 'iOS'],
+    idea: 'Practitioners and learners in Bengal and worldwide needed a fast, structured, bilingual clinical reference that works smoothly even without internet access—bringing medicines, graded symptoms, compositions, and medical tests into one unified workflow.',
+    howItWorks: 'Powered by a normalized bilingual master database (`seed_data_complete_v9_bn_en.min.json`, ~1.15 MB gzipped). The Flutter app ships to 6 platforms through automated GitHub Actions CI/CD, while `HomeoCare Guide v9` bundles the entire database into a single offline HTML app with Auto/Day/Night mode and bookmarks.',
+    features: [
+      '857 medicines with complete action summaries, Bengali quick-use guides, routes & methods',
+      '8,604 symptoms across 603 chapters and 81,348 graded mappings (G1 / G2 / G3)',
+      '154 diseases, 224 compositions, 290 medical tests, 14 age-group & women’s wellness protocols',
+      'Modern Lifestyle Hub, Top 10/25/50/100 medicine filters, bookmarks & offline search',
+    ],
+    stack: ['Flutter', 'Dart', 'Offline JSON DB', 'Electron', 'Single-File HTML/JS', 'GitHub Actions CI/CD'],
+    links: [
+      { label: 'Live Web App', url: 'https://imshibaji.github.io/HomeoCarePro/', primary: true },
+      { label: 'GitHub Releases', url: 'https://github.com/imshibaji/HomeoCarePro/releases/latest' },
+    ],
+  },
+  {
+    id: 'videoedits-pro',
+    name: 'VideoEditsPro',
+    tagline: 'Multi-track cross-platform video editor with 144p–4K export presets, Audio DSP, and built-in auto-updates.',
+    category: 'Creative Media Software',
+    status: 'Active Release',
+    version: 'v1.3.5+117',
+    platforms: ['Android', 'Windows', 'macOS', 'Linux', 'Web', 'iOS'],
+    idea: 'Creators often bounce between heavy desktop suites and bloated mobile apps with aggressive watermarks. VideoEditsPro provides a clean, fast, multi-track editing workflow with real audio/video controls and direct releases across desktop, mobile, and web.',
+    howItWorks: 'Built in Flutter with a custom multi-track timeline (`V1`/`A1`/`T2+`/`V2+`/`A2+`), throttled playhead rendering (~25–30 FPS) for mobile smoothness, a `dart:js_interop` Web Compositor using `MediaRecorder` (MP4/WebM), and an automated GitHub Releases updater with one-tap cache cleanup.',
+    features: [
+      'Export presets from 144p up to 4K (2160p) with custom output filenames (`VDP_<num>.mp4`)',
+      'Multi-track video/audio/image timeline with FX color matrices and transitions (fade, slide, zoom)',
+      'Live speech-to-text, smart cut, EQ/reverb/echo/compressor Web Audio DSP controls',
+      'One-tap Clear Cache button and background auto-update checks every 15 minutes',
+    ],
+    stack: ['Flutter', 'Dart 3.7+', 'Web Audio DSP', 'MediaRecorder API', 'FFmpeg', 'GitHub Actions'],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/imshibaji/VideoEditsPro', primary: true },
+      { label: 'Request Custom Build', url: '/contact' },
+    ],
+  },
+  {
+    id: 'magic-browser',
+    name: 'Magic Browser',
+    tagline: 'Privacy-first multi-tab browser with built-in ad Shields, stream detection, and 144p–4K video downloading.',
+    category: 'Utility & Micro-SaaS App',
+    status: 'Active Release',
+    version: 'v1.0.12+13',
+    platforms: ['Android', 'Windows', 'macOS', 'Linux'],
+    idea: 'Mobile and desktop users wanted a lightweight browser that blocks intrusive trackers by default while offering reliable background playback, Picture-in-Picture, and direct saving of non-DRM web videos without installing shady third-party downloaders.',
+    howItWorks: 'Built with Flutter, `flutter_inappwebview_android`, and `ffmpeg_kit_flutter_new`. Network interceptors filter ads/trackers and detect playable HTML5, MP4/WebM, and non-DRM HLS (`.m3u8`) / DASH (`.mpd`) streams, converting them into user-chosen resolutions and filenames.',
+    features: [
+      'Brave-inspired Shields ON by default (ad/tracker/popup blocker, HTTPS-Only, Do Not Track)',
+      'Normal & Incognito tabs, Reader Mode, Night/Day Web Mode, Find in Page & Desktop Site toggle',
+      'Direct non-DRM video stream tracker with Original and 144p–4K conversion options',
+      'Background Play with `MediaSession`, Picture-in-Picture (PiP) mini-player & in-app Auto-Update',
+    ],
+    stack: ['Flutter', 'Dart', 'InAppWebView', 'FFmpeg Kit', 'MediaSession API', 'GitHub Actions'],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/imshibaji/MagicBrowser', primary: true },
+      { label: 'Request Access / Info', url: '/contact' },
+    ],
+  },
+  {
+    id: 'stock-trader',
+    name: 'Stock Trader',
+    tagline: 'Market tracking, trade execution workflow, and portfolio analytics software engineered for speed and clarity.',
+    category: 'FinTech & Trading Software',
+    status: 'In Active Development',
+    platforms: ['Web', 'Desktop', 'Mobile (Planned)'],
+    idea: 'Retail and active traders often struggle with cluttered broker screens and scattered spreadsheets that hide true risk/reward. Stock Trader consolidates watchlists, structured entry/exit rules, and performance analytics into one focused workspace.',
+    howItWorks: 'Designed around a modular architecture separating live market-data ingestion, rule/alert evaluation, and portfolio accounting so traders can monitor positions, review trade journals, and analyze risk exposure with minimal latency.',
+    features: [
+      'Unified market watchlists and real-time price/alert tracking workflow',
+      'Structured trade journal with entry/exit logging, P&L breakdown, and risk metrics',
+      'Strategy rule checks to reduce emotional decision-making during volatile sessions',
+      'Clean dashboard optimized for quick morning scans and end-of-day review',
+    ],
+    stack: ['TypeScript', 'Node.js / API', 'PostgreSQL', 'Real-Time Feeds', 'Modern Web UI'],
+    links: [
+      { label: 'Ask About Stock Trader', url: '/contact', primary: true },
+      { label: 'Chat on WhatsApp', url: WHATSAPP_URL },
+    ],
+  },
+];
+---
+
+<Layout
+  title="My Projects & Software Products | Shibaji Debnath"
+  description="Explore software products engineered by Shibaji Debnath — including Jyotish Pro, HomeoCare Pro, VideoEditsPro, Magic Browser, and Stock Trader."
+>
+  <header class="py-16 md:py-20 border-b border-sky-100 dark:border-sky-950/50 bg-white/40 dark:bg-[#040813]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-200 dark:border-sky-900/80 bg-sky-50 dark:bg-sky-950/40 text-xs font-mono font-semibold text-sky-700 dark:text-sky-300 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Shipped Software &amp; Micro-SaaS Portfolio
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        My Projects &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-cyan-500">Latest Software</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mt-4 leading-relaxed">
+        Production desktop, mobile, and offline-first applications I have architected and shipped—detailing the core idea behind each product, how it works under the hood, and the engineering stack powering it.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-16 space-y-10">
+    <!-- Projects Grid -->
+    <div class="space-y-8">
+      {projects.map((project, index) => (
+        <article
+          id={project.id}
+          class="rounded-3xl border border-sky-100 dark:border-sky-950/80 bg-white dark:bg-[#070d1a] p-6 sm:p-8 lg:p-10 shadow-sm hover:border-sky-400/70 transition-all"
+        >
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 pb-6 border-b border-sky-100 dark:border-sky-950/60">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-900 font-bold">
+                  0{index + 1} · {project.category}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-semibold">
+                  {project.status}
+                </span>
+                {project.version && (
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                    {project.version}
+                  </span>
+                )}
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {project.name}
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl">
+                {project.tagline}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0 pt-1">
+              {project.links.map((link) => {
+                const isExternal = link.url.startsWith('http');
+                return (
+                  <a
+                    href={link.url}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    class={
+                      link.primary
+                        ? 'px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-sky-600 hover:bg-sky-500 text-white transition-all shadow-sm'
+                        : 'px-4 py-2.5 rounded-xl text-xs font-mono font-bold border border-sky-200 dark:border-sky-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 transition-all'
+                    }
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+            <!-- Idea & Architecture -->
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">
+                  The Idea &amp; Problem Solved
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {project.idea}
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">
+                  How It Works
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {project.howItWorks}
+                </p>
+              </div>
+            </div>
+
+            <!-- Features & Stack -->
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-2">
+                  Core Capabilities
+                </h3>
+                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                  {project.features.map((feat) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2 shrink-0"></span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                {project.stack.map((tech) => (
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                Platforms: <span class="text-slate-700 dark:text-slate-200 font-semibold">{project.platforms.join(' · ')}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Existing Free Utility Preserved -->
+    <section class="rounded-3xl border border-dashed border-sky-300 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          Included Engineering Utility
+        </span>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+          VPS &amp; Docker Readiness Checker
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-xl">
+          Scan your <code class="font-mono text-xs bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-sky-200 dark:border-sky-900">docker-compose.yml</code> locally in your browser for exposed secrets, missing volumes, ports, and restart policies.
+        </p>
+      </div>
+      <a
+        href="/tools/vps-checker"
+        class="shrink-0 px-5 py-3 rounded-xl text-xs font-mono font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-sky-600 dark:hover:bg-sky-400 transition-all text-center"
+      >
+        Open Checker &rarr;
+      </a>
+    </section>
+
+    <!-- Custom Build CTA -->
+    <section class="rounded-3xl border border-sky-200 dark:border-sky-900/70 bg-gradient-to-br from-sky-600 to-indigo-700 text-white p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Need a custom desktop, mobile, or AI software product?
+        </h2>
+        <p class="text-sm sm:text-base text-sky-100">
+          From offline-first Flutter apps to high-concurrency NestJS backends and automated CI/CD pipelines, let&apos;s scope your next release.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-3 rounded-xl text-xs font-mono font-bold bg-emerald-500 hover:bg-emerald-400 text-white transition-all shadow-md"
+        >
+          Chat on WhatsApp
+        </a>
+        <a
+          href="/contact"
+          class="px-5 py-3 rounded-xl text-xs font-mono font-bold bg-white text-sky-700 hover:bg-sky-50 transition-all shadow-md"
+        >
+          Book Consultation
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

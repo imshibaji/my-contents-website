@@ -10,6 +10,7 @@ export default defineConfig({
   output: 'static', // প্রতি পেজ সম্পূর্ণ স্ট্যাটিক HTML হিসেবে বিল্ড হবে
   site: 'https://shibajidebnath.com', // প্রোডাকশন ডোমেন
   redirects: {
+    '/free-tools': '/projects',
     '/training': '/courses',
     '/trainings/': '/courses',
     '/mentoring': '/courses',
@@ -40,10 +41,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     server: {
-      // Vite ডেভ সার্ভার শুধু চেনা Host হেডার গ্রহণ করে। টানেল (cloudflared/ngrok)
-      // নিজের হোস্টনেম পাঠায়, ফলে "Blocked request. This host is not allowed."
-      // আসে। শুরুতে ডট (`.`) দিলে ওই ডোমেইন ও তার সব সাবডোমেইন অনুমোদিত হয়,
-      // তাই প্রতিবার নতুন trycloudflare হোস্টনেম বদলালেও সমস্যা হয় না।
       allowedHosts: [
         '.trycloudflare.com',
         '.ngrok-free.app',

@@ -21,6 +21,7 @@
 - Curated Engineering Experience: https://shibajidebnath.com/experience
 - Pay: https://shibajidebnath.com/pay
 - Privacy Policy & Data Architecture: https://shibajidebnath.com/privacy
+- My Projects & Shipped Software: https://shibajidebnath.com/projects
 - Terms of Service & Advisory Governance: https://shibajidebnath.com/terms
 - Tools: https://shibajidebnath.com/tools
 - Vps Checker: https://shibajidebnath.com/tools/vps-checker

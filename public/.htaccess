@@ -3,12 +3,12 @@ RewriteEngine On
 RewriteBase /
 
 # 2. Never serve credential files over HTTP, even if PHP stops working.
-# api/credential.php holds live secrets. The 404 below is a second lock: the PHP
+# api/credential.php holds live secrets. The rule below is a second lock: the PHP
 # guard in the file itself handles a direct request, and this handles the case
 # where PHP is disabled, misconfigured, or the file is served as plain text.
-# Anything matching is treated as missing, so the existing rewrite rule below
-# then redirects to the homepage instead.
-<FilesMatch "^(credential\.php|credential\.php\.example|env-loader\.php|csrf\.php|.*\.example)$">
+# NOTE: csrf.php is intentionally NOT blocked here because contact.astro fetches
+# /api/csrf.php to initialize a session token before submitting the contact form.
+<FilesMatch "^(credential\.php|credential\.php\.example|env-loader\.php|.*\.example)$">
   Require all denied
 </FilesMatch>
 

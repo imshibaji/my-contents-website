@@ -6,6 +6,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 
 const GA_MEASUREMENT_ID = 'G-25F8G4W39Y'; // 👈 আপনার আইডি দিয়ে পরিবর্তন করুন
 const GOOGLE_ADS_ID     = 'AW-16766094351';
+const WHATSAPP_URL      = 'https://wa.me/918981009499?text=Hi%20Shibaji%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect.';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const {
 
 const siteUrl = "https://shibajidebnath.com";
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const resolvedOgImageUrl = new URL(ogImage || '/profile.jpg', siteUrl).href;
 
 // Google & LLM Entity Schema Graph
 const schemaGraph = {
@@ -39,7 +41,7 @@ const schemaGraph = {
       "alternateName": ["Shibaji", "imshibaji"],
       "jobTitle": "Chief Technology Officer & Senior System Architect",
       "url": siteUrl,
-      "image": `${siteUrl}/${ogImage || '/profile.jpg'}?w=200&h=200&fit=crop&auto=format&bg=444`,
+      "image": resolvedOgImageUrl,
       "sameAs": [
         "https://github.com/imshibaji",
         "https://linkedin.com/in/shibaji"
@@ -186,7 +188,7 @@ const schemaGraph = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(ogImage, siteUrl)} />
+    <meta property="og:image" content={resolvedOgImageUrl} />
     <meta property="og:site_name" content="Shibaji Debnath | System Architect" />
     {articleDate && <meta property="article:published_time" content={articleDate} />}
 
@@ -195,13 +197,16 @@ const schemaGraph = {
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(ogImage, siteUrl)} />
+    <meta name="twitter:image" content={resolvedOgImageUrl} />
 
     <!-- AI Model Quick Context Hook -->
     <link rel="help" href="/llms.txt" title="LLM Context Reference" />
 
     <!-- Google & LLM Entity Schema Graph -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+
+    <!-- Page-specific head slot (e.g. FAQPage JSON-LD from index.astro) -->
+    <slot name="head" />
 
     <!-- Prevent Theme Flash -->
     <script is:inline>
@@ -294,5 +299,20 @@ const schemaGraph = {
     </main>
     <Footer />
     <CookieConsent />
+
+    <!-- Global Direct WhatsApp Floating Button -->
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat directly on WhatsApp"
+      title="Chat on WhatsApp (+91 8981009499)"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 shadow-lg shadow-emerald-900/30 transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+    >
+      <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.87 9.87 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.9-9.87 9.9zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+      </svg>
+      <span class="hidden sm:inline text-xs font-mono font-bold tracking-wide">WhatsApp</span>
+    </a>
   </body>
 </html>

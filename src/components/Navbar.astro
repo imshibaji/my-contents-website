@@ -6,7 +6,7 @@ const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname.replace(/\/$/, "");
 
 const navItems = [
-  { name: "Free Tools", href: "/tools" },
+  { name: "My Projects", href: "/projects" },
   { name: "Case Studies", href: "/case-studies" },
   { name: "Courses", href: "/courses" },
   { name: "Experience", href: "/experience" },
@@ -26,7 +26,7 @@ const navItems = [
     <!-- Desktop Nav Links -->
     <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-600 dark:text-slate-400">
       {navItems.map(item => {
-        const isActive = currentPath === item.href || (item.href === "/" && currentPath === "");
+        const isActive = currentPath === item.href || currentPath.startsWith(`${item.href}/`) || (item.href === "/" && currentPath === "");
         return (
           <a 
             href={item.href} 
@@ -72,7 +72,7 @@ const navItems = [
   >
     <nav class="flex flex-col space-y-3">
       {navItems.map(item => {
-        const isActive = currentPath === item.href || (item.href === "/" && currentPath === "");
+        const isActive = currentPath === item.href || currentPath.startsWith(`${item.href}/`) || (item.href === "/" && currentPath === "");
         return (
           <a 
             href={item.href} 

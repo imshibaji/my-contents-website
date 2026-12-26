@@ -2,11 +2,6 @@
 /**
  * Deploy verification for dist/.
  *
- * The PayU 500 that occurred in production was a *partial upload*: init.php and
- * response.php were on the server but config.php was not. Nothing failed loudly,
- * the browser just showed a generic error. This script makes that class of
- * mistake impossible to ship silently.
- *
  * Usage:
  *   node scripts/verify-deploy.mjs            # verify ./dist
  *   node scripts/verify-deploy.mjs ./public   # verify another build root
@@ -34,10 +29,9 @@ if (!existsSync(distRoot)) {
 }
 
 // ── 2. Required PHP endpoints are present and non-empty ───────────────────
-// config.php is the one that silently went missing, so it is listed explicitly.
-// env-loader.php is the single shared .env loader every other endpoint depends on.
 const REQUIRED_PHP = [
   'api/env-loader.php',
+  'api/csrf.php',
   'api/payu/config.php',
   'api/payu/init.php',
   'api/payu/response.php',
@@ -52,7 +46,7 @@ for (const rel of REQUIRED_PHP) {
   const full = join(distRoot, rel);
 
   if (!existsSync(full)) {
-    fail(`MISSING  ${rel}  — this causes a blank HTTP 500 if another file requires it`);
+    fail(`MISSING  ${rel}  — this causes a blank HTTP 500 or broken contact form`);
     continue;
   }
 
@@ -74,12 +68,23 @@ for (const rel of REQUIRED_PHP) {
   console.log(`  ok  ${rel}`);
 }
 
-// ── 3. The precedence bug that silently returned 200 + empty body ─────────
+// ── 3. .htaccess must NOT block csrf.php ──────────────────────────────────
+const htaccessPath = join(distRoot, '.htaccess');
+if (existsSync(htaccessPath)) {
+  const ht = readFileSync(htaccessPath, 'utf8');
+  if (/<FilesMatch[^>]*csrf\\?\.php[^>]*>/i.test(ht)) {
+    fail('BUG      .htaccess blocks csrf.php — contact form CSRF token fetch will always 403!');
+  } else {
+    console.log('  ok  .htaccess allows api/csrf.php');
+  }
+} else {
+  warn('.htaccess missing from build root');
+}
+
+// ── 4. The precedence bug that silently returned 200 + empty body ─────────
 const configPath = join(distRoot, 'api/payu/config.php');
 if (existsSync(configPath)) {
   const cfg = readFileSync(configPath, 'utf8');
-  // `$_SERVER['REQUEST_METHOD'] ?? '' === 'OPTIONS'` parses as
-  // `$var ?? ('' === 'OPTIONS')`, which is truthy for every real request.
   if (/REQUEST_METHOD'\]\s*\?\?\s*''\s*===/.test(cfg)) {
     fail(
       'BUG      api/payu/config.php has the unparenthesised `?? ... ===` precedence bug ' +
@@ -91,7 +96,7 @@ if (existsSync(configPath)) {
   }
 }
 
-// ── 4. .env must not be inside the deployable web root ────────────────────
+// ── 5. .env must not be inside the deployable web root ────────────────────
 const envCandidates = [
   join(distRoot, '.env'),
   join(distRoot, 'api/.env'),
@@ -100,21 +105,21 @@ const envCandidates = [
 for (const p of envCandidates) {
   if (existsSync(p)) {
     warn(
-      `${p.replace(distRoot, distRoot)} exists inside the web root. If it is being served, ` +
+      `${p} exists inside the web root. If it is being served, ` +
         'PayU credentials are publicly readable — remove it and configure the values as ' +
         'host-level environment variables instead.'
     );
   }
 }
 
-// ── 5. Static pages the payment flow redirects to ─────────────────────────
+// ── 6. Static pages the payment flow redirects to ─────────────────────────
 for (const page of ['courses/payment-success/index.html', 'courses/payment-failed/index.html']) {
   if (!existsSync(join(distRoot, page))) {
     fail(`MISSING  ${page}  — PayU surl/furl would 404 after a real payment`);
   }
 }
 
-// ── 6. Course catalog the server prices from ──────────────────────────────
+// ── 7. Course catalog the server prices from ──────────────────────────────
 const catalogPath = join(distRoot, 'api/course_catalog.json');
 if (!existsSync(catalogPath)) {
   fail('MISSING  api/course_catalog.json  — init.php falls back to trusting a client-supplied amount');
@@ -132,11 +137,7 @@ if (!existsSync(catalogPath)) {
   }
 }
 
-// ── 7. Exactly one .env loader, and nothing reads $_ENV or calls putenv() ──────
-// The server runs variables_order=GPCS, so PHP never populates $_ENV from the
-// host environment. A second hand-rolled loader, or
-// a direct $_ENV read anywhere else, silently reintroduces the bug where
-// enquiry.php ignored DB_HOST and always dialled 127.0.0.1.
+// ── 8. Exactly one .env loader, and nothing reads $_ENV or calls putenv() ─
 function walkPhp(dir, acc = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
@@ -158,9 +159,6 @@ if (existsSync(apiDir)) {
       offenders.push(`${rel} has its own .env loader — only api/env-loader.php may parse .env`);
     }
 
-    // Nothing may read $_ENV directly, the loader included. $_SERVER holds
-    // per-request metadata (REQUEST_METHOD, REMOTE_ADDR) and must never route
-    // through env().
     const reads = src.match(/\$_ENV\s*\[\s*['"][A-Z_]+/g) ?? [];
     if (reads.length > 0) {
       offenders.push(
@@ -169,9 +167,6 @@ if (existsSync(apiDir)) {
       );
     }
 
-    // Hostinger's upload scanner strips any file that calls putenv() or writes
-    // $_ENV — it reads them as credential theft. The loader parses .env into a
-    // static array instead, so neither may reappear anywhere in dist/.
     if (/putenv\s*\(/.test(src)) {
       offenders.push(
         `${rel} calls putenv() — Hostinger's scanner deletes files that use it; ` +
